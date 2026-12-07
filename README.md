@@ -2,6 +2,8 @@
 
 An interactive, one-screen product hero for **Meli**, an artisanal raw-honey brand. A full-viewport WebGL canvas plays a continuous studio pour over a clear glass cube that transforms into a hexagonal honey jar, paired with live per-pixel honey variety recolouring and staggered editorial typography.
 
+<img width="1919" height="893" alt="image" src="https://github.com/user-attachments/assets/bbeb7cc9-14fe-40a7-95fa-304155bae805" />
+
 ---
 
 ## Features
