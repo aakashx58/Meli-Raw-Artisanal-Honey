@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+:root {
+  --meli-bg: rgb(242, 232, 216);
+  --meli-ink: #3B2412;
+  --meli-muted: #6B5646;
+  --meli-btn-bg: #5A3214;
+  --meli-btn-text: #FBF2E2;
+}
+
+html {
+  font-size: min(1vw, 1.778vh);
+  background-color: var(--meli-bg);
+  color: var(--meli-ink);
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--meli-bg);
+  color: var(--meli-ink);
+  font-family: var(--font-poppins), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-meli {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+}
+
+.font-sans-meli {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+/* Top Navigation */
+.meli-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8rem;
+  padding: 0 5.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.meli-nav > * {
+  pointer-events: auto;
+}
+
+.meli-logo {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  font-size: 4.1rem;
+  line-height: 1;
+  color: #3B2412;
+  letter-spacing: -0.01em;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.meli-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.meli-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.meli-nav-link {
+  position: relative;
+  font-size: 1.22rem;
+  font-weight: 400;
+  color: #3B2412;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.meli-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.09rem;
+  background-color: #3B2412;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meli-nav-link:hover::after,
+.meli-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.meli-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.meli-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0.3rem;
+  color: #3B2412;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.meli-icon-btn:hover {
+  opacity: 0.72;
+}
+
+/* Copy Block */
+.meli-copy {
+  position: fixed;
+  left: 57.8%;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 30rem;
+  max-width: calc(100vw - 57.8% - 3rem);
+  z-index: 15;
+}
+
+.meli-line-mask {
+  overflow: hidden;
+}
+
+.meli-line-inner {
+  will-change: transform;
+}
+
+.meli-eyebrow {
+  font-size: 1.36rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #3B2412;
+  line-height: 1.3;
+}
+
+.meli-title-mask {
+  overflow: hidden;
+  margin: 0.65rem 0 1.35rem;
+  padding-bottom: 0.08em;
+}
+
+@keyframes meliTitleRise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+.meli-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  font-size: 9.4rem;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: #3B2412;
+  margin: 0;
+  animation: meliTitleRise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.meli-subtitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #3B2412;
+  line-height: 1.35;
+}
+
+.meli-paragraph {
+  font-size: 1.24rem;
+  font-weight: 400;
+  line-height: 1.52;
+  color: #6B5646;
+  margin-top: 1.05rem;
+}
+
+.meli-shop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.3rem;
+  background-color: #5A3214;
+  color: #FBF2E2;
+  font-size: 1.36rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 1.05rem 2.7rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.meli-shop-btn:hover {
+  transform: translateY(-0.15rem);
+  box-shadow: 0 0.7rem 1.8rem -0.3rem rgba(90, 50, 20, 0.38);
+}
+
+.meli-shop-btn:active {
+  transform: translateY(0);
+}
+
+/* Pagination Dashes */
+.meli-pagination {
+  position: fixed;
+  left: 50%;
+  bottom: 3.4rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  z-index: 20;
+}
+
+.meli-dash-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.meli-dash-bar {
+  display: block;
+  width: 4.2rem;
+  height: 0.22rem;
+  border-radius: 9999px;
+  background-color: #3B2412;
+  opacity: 0.22;
+  transform-origin: center center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.meli-dash-btn[data-active="true"] .meli-dash-bar {
+  opacity: 1;
+}
+
+.meli-dash-btn:hover .meli-dash-bar {
+  transform: scaleY(1.85);
+  opacity: 0.65;
+}
+
+.meli-dash-btn[data-active="true"]:hover .meli-dash-bar {
+  opacity: 1;
+}
+
+.meli-dash-label {
+  position: absolute;
+  bottom: calc(100% - 0.1rem);
+  left: 50%;
+  transform: translate(-50%, 0.4rem);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3B2412;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meli-dash-btn:hover .meli-dash-label,
+.meli-dash-btn:focus-visible .meli-dash-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Chat Button */
+.meli-chat-wrap {
+  position: fixed;
+  right: 5.2rem;
+  bottom: 2.6rem;
+  z-index: 20;
+}
+
+.meli-chat-btn {
+  position: relative;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 9999px;
+  background-color: #3B2412;
+  color: #FBF2E2;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0.6rem 1.6rem -0.4rem rgba(59, 36, 18, 0.35);
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+
+.meli-chat-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0.9rem 2.2rem -0.4rem rgba(59, 36, 18, 0.45);
+}
+
+.meli-chat-dot {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 0.68rem;
+  height: 0.68rem;
+  border-radius: 9999px;
+  border: 0.14rem solid #3B2412;
+  transition: background-color 0.55s ease;
+}
+
+/* Portrait (< 11:10) */
+@media (max-aspect-ratio: 11/10) {
+  html {
+    font-size: clamp(9.5px, min(2.45vw, 1.3vh), 15px);
+  }
+
+  .meli-nav {
+    padding: 0 2.6rem;
+    height: 7.2rem;
+  }
+
+  .meli-nav-links {
+    display: none;
+  }
+
+  .meli-copy {
+    left: 2.6rem;
+    right: 2.6rem;
+    top: auto;
+    bottom: 7.2rem;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+
+  .meli-title {
+    font-size: 7.6rem;
+  }
+
+  .meli-title-mask {
+    margin: 0.45rem 0 0.95rem;
+  }
+
+  .meli-paragraph {
+    margin-top: 0.75rem;
+  }
+
+  .meli-shop-btn {
+    margin-top: 1.65rem;
+  }
+
+  .meli-pagination {
+    bottom: 2.6rem;
+  }
+
+  .meli-chat-wrap {
+    right: 2.6rem;
+    bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meli-title {
+    animation: none;
+  }
+}
